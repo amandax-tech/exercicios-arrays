@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Preço</title>
+</head>
+<body>
+  <h1>Exercício 4: Calculadora de Preço</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let precos = [];
+
+    // Pedir 4 preços
+    for (let i = 0; i < 4; i++) {
+      let preco = Number(prompt("Digite um preço:"));
+      precos.push(preco);
+    }
+
+    console.log("Preços:", precos);
+
+    // Soma e média
+    let soma = precos.reduce((acc, val) => acc + val, 0);
+    let media = soma / precos.length;
+
+    console.log("Soma total:", soma);
+    console.log("Média:", media);
+
+    // Remover maior preço
+    let maior = Math.max(...precos);
+    let indiceMaior = precos.indexOf(maior);
+    precos.splice(indiceMaior, 1);
+
+    console.log("Maior preço removido:", maior);
+    console.log("Lista atualizada:", precos);
+
+    // Nova média
+    let novaSoma = precos.reduce((acc, val) => acc + val, 0);
+    let novaMedia = novaSoma / precos.length;
+
+    console.log("Nova média sem o maior preço:", novaMedia);
+  </script>
+</body>
+</html>

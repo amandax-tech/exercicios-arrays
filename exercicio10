@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrinho Simples</title>
+</head>
+<body>
+  <h1>Exercício 10: Carrinho Simples</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let produtos = [];
+
+    // Pedir até 5 produtos
+    for (let i = 0; i < 5; i++) {
+      let nome = prompt("Digite o nome do produto (ou deixe vazio para parar):");
+      if (!nome) break;
+      let preco = Number(prompt("Digite o preço do produto:"));
+      produtos.push({nome: nome, preco: preco});
+    }
+
+    console.log("Produtos:", produtos);
+
+    // Calcular total
+    function calcularTotal(lista) {
+      return lista.reduce((acc, p) => acc + p.preco, 0);
+    }
+
+    let total = calcularTotal(produtos);
+    console.log("Total:", total);
+
+    if (total > 100) {
+      console.log("Frete grátis!");
+    } else {
+      console.log("Frete: R$ 10");
+    }
+
+    // Remover produto
+    let remover = prompt("Digite o nome de um produto para remover:");
+    produtos = produtos.filter(p => p.nome !== remover);
+
+    let novoTotal = calcularTotal(produtos);
+    console.log("Produtos após remoção:", produtos);
+    console.log("Novo total:", novoTotal);
+
+    if (novoTotal > 100) {
+      console.log("Frete grátis!");
+    } else {
+      console.log("Frete: R$ 10");
+    }
+  </script>
+</body>
+</html>

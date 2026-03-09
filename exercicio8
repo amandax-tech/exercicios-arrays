@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem por Categoria</title>
+</head>
+<body>
+  <h1>Exercício 8: Contagem por Categoria</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let itens = [];
+
+    // Pedir 6 itens com categoria
+    for (let i = 0; i < 6; i++) {
+      let nome = prompt("Digite o nome do item:");
+      let categoria = prompt("Digite a categoria do item:");
+      itens.push({nome: nome, categoria: categoria});
+    }
+
+    console.log("Itens:", itens);
+
+    // Contagem por categoria
+    let contagem = {};
+    itens.forEach(item => {
+      contagem[item.categoria] = (contagem[item.categoria] || 0) + 1;
+    });
+
+    console.log("Contagem inicial:", contagem);
+
+    // Remover todos os itens de uma categoria
+    let removerCat = prompt("Digite uma categoria para remover:");
+    itens = itens.filter(item => item.categoria !== removerCat);
+
+    // Atualizar contagem
+    let novaContagem = {};
+    itens.forEach(item => {
+      novaContagem[item.categoria] = (novaContagem[item.categoria] || 0) + 1;
+    });
+
+    console.log("Itens após remoção:", itens);
+    console.log("Contagem atualizada:", novaContagem);
+  </script>
+</body>
+</html>

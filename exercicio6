@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar Usuário</title>
+</head>
+<body>
+  <h1>Exercício 6: Buscar Usuário</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let usuarios = [
+      {nome: "Ana", email: "ana@email.com"},
+      {nome: "Bruno", email: "bruno@email.com"},
+      {nome: "Carla", email: "carla@email.com"}
+    ];
+
+    console.log("Lista inicial:", usuarios);
+
+    let buscaEmail = prompt("Digite um email para buscar:");
+    let usuario = usuarios.find(u => u.email === buscaEmail);
+
+    if (usuario) {
+      console.log("Usuário encontrado:", usuario.nome);
+      let remover = prompt("Deseja remover este usuário? (sim/não)");
+      if (remover === "sim") {
+        usuarios = usuarios.filter(u => u.email !== buscaEmail);
+        console.log("Usuário removido. Lista atualizada:", usuarios);
+      }
+    } else {
+      console.log("Não encontrado");
+    }
+  </script>
+</body>
+</html>

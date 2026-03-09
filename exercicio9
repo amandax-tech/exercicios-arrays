@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ranking de Pontuação</title>
+</head>
+<body>
+  <h1>Exercício 9: Ranking de Pontuação</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let jogadores = [];
+
+    // Pedir 4 nomes e pontuações
+    for (let i = 0; i < 4; i++) {
+      let nome = prompt("Digite o nome do jogador:");
+      let pontos = Number(prompt("Digite a pontuação:"));
+      jogadores.push({nome: nome, pontos: pontos});
+    }
+
+    console.log("Jogadores:", jogadores);
+
+    // Maior pontuador
+    let vencedor = jogadores.reduce((max, j) => j.pontos > max.pontos ? j : max);
+    console.log("Maior pontuador:", vencedor.nome, "-", vencedor.pontos);
+
+    // Atualizar pontuação
+    let atualizar = prompt("Deseja atualizar a pontuação de alguém? (sim/não)");
+    if (atualizar === "sim") {
+      let nomeBusca = prompt("Digite o nome do jogador:");
+      let jogador = jogadores.find(j => j.nome === nomeBusca);
+      if (jogador) {
+        jogador.pontos = Number(prompt("Digite a nova pontuação:"));
+      }
+    }
+
+    // Novo vencedor
+    let novoVencedor = jogadores.reduce((max, j) => j.pontos > max.pontos ? j : max);
+    console.log("Novo vencedor:", novoVencedor.nome, "-", novoVencedor.pontos);
+  </script>
+</body>
+</html>

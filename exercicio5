@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventário Simples</title>
+</head>
+<body>
+  <h1>Exercício 5: Inventário Simples</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let produto = {
+      nome: prompt("Digite o nome do produto:"),
+      quantidade: Number(prompt("Digite a quantidade:"))
+    };
+
+    if (produto.quantidade > 0) {
+      console.log(produto.nome, "- Em estoque");
+    } else {
+      console.log(produto.nome, "- Fora de estoque");
+    }
+
+    let opcao = prompt("Deseja 'repor' ou 'retirar' quantidade?");
+    if (opcao === "repor") {
+      let valor = Number(prompt("Quanto deseja repor?"));
+      produto.quantidade += valor;
+    } else if (opcao === "retirar") {
+      let valor = Number(prompt("Quanto deseja retirar?"));
+      produto.quantidade -= valor;
+    }
+
+    console.log("Novo estado:", produto);
+    console.log(produto.quantidade > 0 ? "Em estoque" : "Fora de estoque");
+  </script>
+</body>
+</html>

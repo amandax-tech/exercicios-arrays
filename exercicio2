@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Contato</title>
+</head>
+<body>
+  <h1>Exercício 2: Cadastro de Contato</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let contato = {
+      nome: prompt("Digite o nome:"),
+      telefone: prompt("Digite o telefone:"),
+      email: prompt("Digite o email:")
+    };
+
+    console.log("Cadastro inicial:", contato);
+
+    let opcao = prompt("Deseja atualizar 'telefone', 'email' ou 'limpar'?");
+
+    if (opcao === "telefone") {
+      contato.telefone = prompt("Digite o novo telefone:");
+    } else if (opcao === "email") {
+      contato.email = prompt("Digite o novo email:");
+    } else if (opcao === "limpar") {
+      contato.nome = "";
+      contato.telefone = "";
+      contato.email = "";
+    }
+
+    console.log("Cadastro atualizado:", contato);
+  </script>
+</body>
+</html>

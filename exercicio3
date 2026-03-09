@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Filtrar Adultos</title>
+</head>
+<body>
+  <h1>Exercício 3: Filtrar Adultos</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let idades = [];
+
+    // Pedir 5 idades
+    for (let i = 0; i < 5; i++) {
+      let idade = Number(prompt("Digite uma idade:"));
+      idades.push(idade);
+    }
+
+    console.log("Todas as idades:", idades);
+
+    // Filtrar maiores de 18
+    let adultos = idades.filter(idade => idade >= 18);
+    let menores = idades.filter(idade => idade < 18);
+
+    console.log("Maiores de 18:", adultos);
+    console.log("Menores de 18:", menores);
+
+    console.log("Total de adultos:", adultos.length);
+    console.log("Total de menores:", menores.length);
+  </script>
+</body>
+</html>

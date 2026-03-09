@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Marcar Tarefas</title>
+</head>
+<body>
+  <h1>Exercício 7: Marcar Tarefas</h1>
+  <p>Abra o console (F12 → Console) para ver os resultados.</p>
+
+  <script>
+    let tarefas = [];
+
+    // Pedir 3 tarefas
+    for (let i = 0; i < 3; i++) {
+      let texto = prompt("Digite uma tarefa:");
+      tarefas.push({texto: texto, feita: false});
+    }
+
+    console.log("Lista inicial:", tarefas);
+
+    // Marcar tarefa como feita
+    let indiceFeita = Number(prompt("Digite o índice (0,1,2) da tarefa feita:"));
+    if (indiceFeita >= 0 && indiceFeita < tarefas.length) {
+      tarefas[indiceFeita].feita = true;
+    }
+
+    // Remover tarefa
+    let indiceRemover = Number(prompt("Digite o índice (0,1,2) da tarefa para remover:"));
+    if (indiceRemover >= 0 && indiceRemover < tarefas.length) {
+      tarefas.splice(indiceRemover, 1);
+    }
+
+    console.log("Lista atualizada:", tarefas);
+
+    // Contar concluídas
+    let concluidas = tarefas.filter(t => t.feita).length;
+    console.log("Tarefas concluídas:", concluidas);
+  </script>
+</body>
+</html>
